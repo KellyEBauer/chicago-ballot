@@ -6,7 +6,7 @@ const path = require("path");
 
 // Download "Boundaries - Wards (2023-)" as GeoJSON from data.cityofchicago.org
 // and save it as data/wards.geojson. Check the file and set the property name:
-const WARD_PROP = "ward";
+const WARD_PROP = "ward_id";
 
 let wards; // cached between invocations
 function loadWards() {
