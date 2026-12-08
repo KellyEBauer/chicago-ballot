@@ -1,0 +1,24 @@
+{
+  "election": "2027-02-23",
+  "runoff": "2027-04-06",
+  "lastUpdated": "2026-12-07",
+  "source": "Replace with the Chicago Board of Election Commissioners certified list",
+  "citywide": [
+    {
+      "office": "Mayor",
+      "voteFor": 1,
+      "candidates": [
+        { "name": "Sample Candidate A", "ballotOrder": 1, "status": "filed", "website": "", "sourceUrl": "" },
+        { "name": "Sample Candidate B", "ballotOrder": 2, "status": "filed", "website": "", "sourceUrl": "" }
+      ]
+    },
+    { "office": "City Clerk", "voteFor": 1, "candidates": [] },
+    { "office": "City Treasurer", "voteFor": 1, "candidates": [] }
+  ],
+  "wards": {
+    "1": { "office": "Alderperson, Ward 1", "voteFor": 1, "candidates": [
+      { "name": "Sample Candidate C", "ballotOrder": 1, "status": "filed", "website": "", "sourceUrl": "" }
+    ] }
+  },
+  "_status_values": ["filed", "objection_pending", "certified", "withdrawn", "removed"]
+}
