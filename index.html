@@ -52,9 +52,9 @@ a{color:var(--blue)}
 </head>
 <body>
 <main>
-<h1>Sample ballot for the Chicago municipal election</h1>
-<p class="lede">These are the races you'll be able to vote on in the Feb. 23 election.</p>
-<div class="proto">This is an unofficial sample ballot.</div>
+<h1>Your sample ballot for the Chicago municipal election</h1>
+<p class="lede">See the races you will vote on February 23, 2027, laid out like the ballot.</p>
+<div class="proto">Unofficial sample. Always confirm your ballot with the Chicago Board of Election Commissioners.</div>
 
 <form id="addr">
 <label for="a">Your Chicago address</label>
@@ -69,7 +69,7 @@ a{color:var(--blue)}
 
 <section class="sheet" aria-live="polite">
 <h2>Official-style sample ballot</h2>
-<p class="sub">City of Chicago Municipal Election · Feb. 23, 2027 · Nonpartisan</p>
+<p class="sub">City of Chicago Municipal Election · February 23, 2027 · Nonpartisan</p>
 <div id="ballot"></div>
 </section>
 
@@ -117,7 +117,10 @@ document.getElementById("addr").addEventListener("submit",function(e){
  fetch("/api/ward?address="+encodeURIComponent(a)).then(function(r){return r.json().then(function(d){return {ok:r.ok,d:d};});})
  .then(function(x){
   if(!x.ok){msg.textContent=x.d.error||"Lookup failed. Choose your ward below.";return;}
-  sel.value=x.d.ward;msg.textContent="Matched: "+x.d.matchedAddress+" (Ward "+x.d.ward+")";render();
+  sel.value=x.d.ward;
+  var t="Matched: "+x.d.matchedAddress+" (Ward "+x.d.ward+")";
+  if(x.d.nearBorder){t+=". This address is close to a ward boundary"+(x.d.alternatives.length>1?" (Ward "+x.d.alternatives.join(" or Ward ")+")":"")+". Please confirm your ward with the Board of Elections and use the ward menu below if needed.";}
+  msg.textContent=t;render();
  }).catch(function(){msg.textContent="Lookup failed. Choose your ward below.";});
 });
 render();
