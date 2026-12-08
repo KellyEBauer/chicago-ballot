@@ -11,11 +11,25 @@
 :root{--ink:#000;--paper:#fff;--cream:#F2EDE8;--orange:#D95832;--blue:#4DA9E5;--mute:#5f5b57;--line:#d8d2cb;color-scheme:light}
 *{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.5 var(--font);letter-spacing:.01em}
+.sitehead{background:#000;color:#fff}
+.topbar{position:relative;max-width:1200px;margin:0 auto;padding:18px 16px;display:flex;justify-content:center;align-items:center}
+.topbar .logo img{display:block;height:auto;width:min(360px,62vw)}
+.sub-btn{position:absolute;right:16px;top:50%;transform:translateY(-50%);background:var(--orange);color:#fff;font-weight:700;text-transform:uppercase;letter-spacing:.02em;text-decoration:none;padding:9px 18px}
+.sub-btn:hover{background:#fff;color:#000}
+.mainnav,.topics{display:flex;gap:28px;overflow-x:auto;justify-content:safe center;padding:0 16px;white-space:nowrap}
+.mainnav{border-top:1px solid #fff}
+.mainnav a{color:#fff;text-transform:uppercase;font-weight:700;text-decoration:none;padding:15px 0 12px;border-bottom:3px solid transparent}
+.mainnav a:hover,.mainnav a[aria-current]{border-bottom-color:var(--orange)}
+.topics{gap:22px;padding-top:12px;padding-bottom:12px;font-size:17px}
+.topics b{font-weight:700}
+.topics a{color:var(--mute);text-decoration:none}
+.topics a:hover{color:var(--ink);text-decoration:underline;text-decoration-color:var(--orange);text-underline-offset:3px}
+@media (max-width:640px){.topbar{flex-direction:column;gap:12px}.sub-btn{position:static;transform:none}}
 .masthead{text-align:center;padding:28px 16px 24px}
 .masthead img{display:block;margin:0 auto;width:min(520px,100%);height:auto}
 .band{background:var(--cream);text-align:center;padding:14px 16px;font-weight:600}
 .band a{color:var(--ink);text-decoration-color:var(--orange);text-decoration-thickness:2px;text-underline-offset:3px}
-.embed .masthead,.embed .band{display:none}
+.embed .sitehead,.embed .topics,.embed .masthead,.embed .band{display:none}
 main{max-width:720px;margin:0 auto;padding:32px 16px 64px}
 h1{font:700 clamp(30px,6vw,44px)/.98 var(--font);letter-spacing:.005em;margin:0 0 12px}
 .lede{color:var(--mute);margin:0 0 24px;max-width:56ch}
@@ -43,6 +57,8 @@ button:hover{background:var(--orange)}
 .name a{color:var(--ink)}
 .tag{margin-left:auto;font-size:12px;font-weight:600;background:var(--cream);padding:3px 10px;white-space:nowrap}
 .empty{background:var(--cream);padding:14px;color:var(--mute)}
+.coverage{margin:16px 0 0;padding:14px 16px;background:var(--cream);font-weight:600}
+.coverage a{color:var(--ink);text-decoration-color:var(--orange);text-decoration-thickness:2px;text-underline-offset:3px}
 .dates{margin:32px 0 0;padding:0;list-style:none}
 .dates li{padding:10px 0;border-top:1px solid var(--line)}
 .dates b{display:inline-block;min-width:120px}
@@ -51,14 +67,19 @@ footer a{color:var(--ink);text-decoration-color:var(--orange);text-decoration-th
 </style>
 </head>
 <body>
-<header class="masthead"><img src="https://i0.wp.com/bcc-newspack.s3.amazonaws.com/uploads/2024/03/BCC-2023_The-Ballot_Graphics_Full-Ballot-Logo-Horizontal-1-1.png" alt="The Ballot, from Block Club Chicago" width="1000" height="268"></header>
+<div class="sitehead">
+<div class="topbar"><a class="logo" href="https://blockclubchicago.org/"><img src="bcc-wordmark.png" alt="Block Club Chicago" width="860" height="120"></a><a class="sub-btn" id="subscribe" href="#">Subscribe</a></div>
+<nav class="mainnav" id="mainnav" aria-label="Main"></nav>
+</div>
+<nav class="topics" id="topics" aria-label="Topics"></nav>
+<header class="masthead"><img src="logo.png" alt="The Ballot, from Block Club Chicago" width="1000" height="268"></header>
 <div class="band"><a href="https://blockclubchicago.org/elections" target="_blank" rel="noopener">More election coverage from Block Club Chicago</a></div>
 <main>
-<h1>Chicago Municipal Election Sample Ballot</h1>
-<p class="lede">See the races you will vote on Feb. 23. Enter your address to find your ward.</p>
+<h1>Your sample ballot for the Chicago municipal election</h1>
+<p class="lede">See the races you will vote on February 23, 2027, laid out like the ballot. Enter your address to find your ward.</p>
 
 <form id="addr" class="box">
-<label for="a">Chicago address</label>
+<label for="a">Your Chicago address</label>
 <div class="row"><input id="a" autocomplete="street-address" placeholder="121 N LaSalle St"><button type="submit">Find my ballot</button></div>
 <p class="note" id="msg" role="status">Your address is used only to find your ward. We don’t store it.</p>
 </form>
@@ -70,19 +91,30 @@ footer a{color:var(--ink);text-decoration-color:var(--orange);text-decoration-th
 
 <section class="sheet" id="sample-ballot" aria-live="polite">
 <h2 id="sample-ballot-title" tabindex="-1">Sample ballot</h2>
-<p class="sub">City of Chicago municipal election · Feb. 23 · Nonpartisan</p>
+<p class="sub">City of Chicago municipal election · February 23, 2027 · Nonpartisan</p>
 <div id="ballot"></div>
 </section>
 
 <ul class="dates">
-<li><b>Feb. 18</b>Last day to apply for a vote-by-mail ballot</li>
-<li><b>Feb. 23</b>Election Day, polls open 6 a.m.-7 p.m.</li>
-<li><b>April 6</b>Runoff, only if no candidate wins a majority</li>
+<li><b>Feb. 18, 2027</b>Last day to apply for a vote-by-mail ballot</li>
+<li><b>Feb. 23, 2027</b>Election Day, polls open 6 a.m. to 7 p.m.</li>
+<li><b>Apr. 6, 2027</b>Runoff, only if no candidate wins a majority</li>
 </ul>
 <footer>This is an unofficial sample. Confirm your ballot and polling place with the <a href="https://chicagoelections.gov" target="_blank" rel="noopener">Chicago Board of Election Commissioners</a>.</footer>
 </main>
 <script>
 if(/[?&]embed=1/.test(location.search))document.documentElement.className="embed";
+// ---- Block Club header links: replace each address below with the real page ----
+var HOME="https://blockclubchicago.org/";
+var SUBSCRIBE_URL=HOME;
+var NAV=[["Latest stories",HOME],["Neighborhoods",HOME],["The Ballot","https://blockclubchicago.org/elections"],["Arts & culture",HOME],["Investigations",HOME],["Podcasts",HOME],["Newsletters",HOME],["Donate",HOME],["Shop",HOME]];
+var TOPICS=[["Business",HOME],["Block Club Eats",HOME],["LGBTQ+ News",HOME],["Weather",HOME],["Things To Do",HOME],["Openings & Closings",HOME],["Neighborhood maps",HOME]];
+// ---------------------------------------------------------------------------------
+function escAttr(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+document.getElementById("subscribe").href=SUBSCRIBE_URL;
+document.getElementById("mainnav").innerHTML=NAV.map(function(n){
+ return '<a href="'+escAttr(n[1])+'"'+(n[0]==="The Ballot"?' aria-current="page"':'')+'>'+escAttr(n[0])+'</a>';}).join("");
+document.getElementById("topics").innerHTML='<b>Topics</b>'+TOPICS.map(function(n){return '<a href="'+escAttr(n[1])+'">'+escAttr(n[0])+'</a>';}).join("");
 var DATA=null;
 var STATUS={filed:"Not yet certified",objection_pending:"Petition challenged",certified:"Certified",withdrawn:"Withdrawn",removed:"Removed"};
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
@@ -96,12 +128,21 @@ function race(r,kicker,titleOverride){
  }).join(""):'<div class="empty">Candidates for this race have not been listed yet.</div>';
  return '<div class="race"><div class="kicker">'+esc(kicker)+'</div><h3>'+esc(title)+'</h3><div class="vote">Vote for one</div>'+body+'</div>';
 }
+function ordinal(n){
+ var v=n%100;
+ if(v>=11&&v<=13)return n+"th";
+ return n+({1:"st",2:"nd",3:"rd"}[n%10]||"th");
+}
+function coverage(ward){
+ var o=ordinal(Number(ward));
+ return '<p class="coverage"><a href="https://blockclubchicago.org/tag/'+o+'-ward" target="_blank" rel="noopener">Click here</a> for more coverage of the '+o+' Ward race.</p>';
+}
 function render(){
  var el=document.getElementById("ballot");
  if(!DATA){el.innerHTML='<div class="empty">Loading…</div>';return;}
  var ward=document.getElementById("w").value;
  var h=DATA.citywide.map(function(r){return race(r,"Citywide");}).join("");
- if(ward){h+=race(DATA.wards[ward],"Ward "+ward,"Alderperson");}
+ if(ward){h+=race(DATA.wards[ward],"Ward "+ward,"Alderperson")+coverage(ward);}
  else{h+='<div class="race"><div class="kicker">Your ward</div><h3>Alderperson</h3><div class="empty">Enter your address or choose a ward to see your alderperson race.</div></div>';}
  if(DATA.lastUpdated){h+='<p class="note">Candidate list last updated '+esc(DATA.lastUpdated)+'.</p>';}
  el.innerHTML=h;
