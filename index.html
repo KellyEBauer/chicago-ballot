@@ -11,25 +11,11 @@
 :root{--ink:#000;--paper:#fff;--cream:#F2EDE8;--orange:#D95832;--blue:#4DA9E5;--mute:#5f5b57;--line:#d8d2cb;color-scheme:light}
 *{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.5 var(--font);letter-spacing:.01em}
-.sitehead{background:#000;color:#fff}
-.topbar{position:relative;max-width:1200px;margin:0 auto;padding:18px 16px;display:flex;justify-content:center;align-items:center}
-.topbar .logo img{display:block;height:auto;width:min(360px,62vw)}
-.sub-btn{position:absolute;right:16px;top:50%;transform:translateY(-50%);background:var(--orange);color:#fff;font-weight:700;text-transform:uppercase;letter-spacing:.02em;text-decoration:none;padding:9px 18px}
-.sub-btn:hover{background:#fff;color:#000}
-.mainnav,.topics{display:flex;gap:28px;overflow-x:auto;justify-content:safe center;padding:0 16px;white-space:nowrap}
-.mainnav{border-top:1px solid #fff}
-.mainnav a{color:#fff;text-transform:uppercase;font-weight:700;text-decoration:none;padding:15px 0 12px;border-bottom:3px solid transparent}
-.mainnav a:hover,.mainnav a[aria-current]{border-bottom-color:var(--orange)}
-.topics{gap:22px;padding-top:12px;padding-bottom:12px;font-size:17px}
-.topics b{font-weight:700}
-.topics a{color:var(--mute);text-decoration:none}
-.topics a:hover{color:var(--ink);text-decoration:underline;text-decoration-color:var(--orange);text-underline-offset:3px}
-@media (max-width:640px){.topbar{flex-direction:column;gap:12px}.sub-btn{position:static;transform:none}}
 .masthead{text-align:center;padding:28px 16px 24px}
 .masthead img{display:block;margin:0 auto;width:min(520px,100%);height:auto}
 .band{background:var(--cream);text-align:center;padding:14px 16px;font-weight:600}
 .band a{color:var(--ink);text-decoration-color:var(--orange);text-decoration-thickness:2px;text-underline-offset:3px}
-.embed .sitehead,.embed .topics,.embed .masthead,.embed .band{display:none}
+.embed .masthead,.embed .band{display:none}
 main{max-width:720px;margin:0 auto;padding:32px 16px 64px}
 h1{font:700 clamp(30px,6vw,44px)/.98 var(--font);letter-spacing:.005em;margin:0 0 12px}
 .lede{color:var(--mute);margin:0 0 24px;max-width:56ch}
@@ -67,11 +53,6 @@ footer a{color:var(--ink);text-decoration-color:var(--orange);text-decoration-th
 </style>
 </head>
 <body>
-<div class="sitehead">
-<div class="topbar"><a class="logo" href="https://blockclubchicago.org/"><img src="bcc-wordmark.png" alt="Block Club Chicago" width="860" height="120"></a><a class="sub-btn" id="subscribe" href="#">Subscribe</a></div>
-<nav class="mainnav" id="mainnav" aria-label="Main"></nav>
-</div>
-<nav class="topics" id="topics" aria-label="Topics"></nav>
 <header class="masthead"><img src="logo.png" alt="The Ballot, from Block Club Chicago" width="1000" height="268"></header>
 <div class="band"><a href="https://blockclubchicago.org/elections" target="_blank" rel="noopener">More election coverage from Block Club Chicago</a></div>
 <main>
@@ -104,17 +85,6 @@ footer a{color:var(--ink);text-decoration-color:var(--orange);text-decoration-th
 </main>
 <script>
 if(/[?&]embed=1/.test(location.search))document.documentElement.className="embed";
-// ---- Block Club header links: replace each address below with the real page ----
-var HOME="https://blockclubchicago.org/";
-var SUBSCRIBE_URL=HOME;
-var NAV=[["Latest stories",HOME],["Neighborhoods",HOME],["The Ballot","https://blockclubchicago.org/elections"],["Arts & culture",HOME],["Investigations",HOME],["Podcasts",HOME],["Newsletters",HOME],["Donate",HOME],["Shop",HOME]];
-var TOPICS=[["Business",HOME],["Block Club Eats",HOME],["LGBTQ+ News",HOME],["Weather",HOME],["Things To Do",HOME],["Openings & Closings",HOME],["Neighborhood maps",HOME]];
-// ---------------------------------------------------------------------------------
-function escAttr(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
-document.getElementById("subscribe").href=SUBSCRIBE_URL;
-document.getElementById("mainnav").innerHTML=NAV.map(function(n){
- return '<a href="'+escAttr(n[1])+'"'+(n[0]==="The Ballot"?' aria-current="page"':'')+'>'+escAttr(n[0])+'</a>';}).join("");
-document.getElementById("topics").innerHTML='<b>Topics</b>'+TOPICS.map(function(n){return '<a href="'+escAttr(n[1])+'">'+escAttr(n[0])+'</a>';}).join("");
 var DATA=null;
 var STATUS={filed:"Not yet certified",objection_pending:"Petition challenged",certified:"Certified",withdrawn:"Withdrawn",removed:"Removed"};
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
