@@ -11,7 +11,6 @@
 :root{--ink:#000;--paper:#fff;--cream:#F2EDE8;--orange:#D95832;--blue:#4DA9E5;--mute:#5f5b57;--line:#d8d2cb;color-scheme:light}
 *{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.5 var(--font);letter-spacing:.01em}
-.masthead{text-align:center;padding:28px 16px 24px}
 .masthead img{display:block;margin:0 auto;width:min(520px,100%);height:auto}
 .band{background:var(--cream);text-align:center;padding:14px 16px;font-weight:600}
 .band a{color:var(--ink);text-decoration-color:var(--orange);text-decoration-thickness:2px;text-underline-offset:3px}
@@ -53,16 +52,16 @@ footer a{color:var(--ink);text-decoration-color:var(--orange);text-decoration-th
 </style>
 </head>
 <body>
-<header class="masthead"><img src="logo.png" alt="The Ballot, from Block Club Chicago" width="1000" height="268"></header>
+<header class="masthead"><img src="https://i0.wp.com/bcc-newspack.s3.amazonaws.com/uploads/2024/03/BCC-2023_The-Ballot_Graphics_Full-Ballot-Logo-Horizontal-1-1.png" alt="The Ballot, from Block Club Chicago" width="1000" height="268"></header>
 <div class="band"><a href="https://blockclubchicago.org/elections" target="_blank" rel="noopener">More election coverage from Block Club Chicago</a></div>
 <main>
-<h1>Your sample ballot for the Chicago municipal election</h1>
-<p class="lede">See the races you will vote on February 23, 2027, laid out like the ballot. Enter your address to find your ward.</p>
+<h1>Chicago Municipal Election Sample Ballot</h1>
+<p class="lede">See the races you will vote on Feb. 23. Enter your address to find your ward.</p>
 
 <form id="addr" class="box">
-<label for="a">Your Chicago address</label>
+<label for="a">Chicago address</label>
 <div class="row"><input id="a" autocomplete="street-address" placeholder="121 N LaSalle St"><button type="submit">Find my ballot</button></div>
-<p class="note" id="msg" role="status">Your address is used only to find your ward. We don’t store it.</p>
+<p class="note" id="msg" role="status">Your address is used only to find your ward.</p>
 </form>
 
 <div class="box">
@@ -77,9 +76,9 @@ footer a{color:var(--ink);text-decoration-color:var(--orange);text-decoration-th
 </section>
 
 <ul class="dates">
-<li><b>Feb. 18, 2027</b>Last day to apply for a vote-by-mail ballot</li>
-<li><b>Feb. 23, 2027</b>Election Day, polls open 6 a.m. to 7 p.m.</li>
-<li><b>Apr. 6, 2027</b>Runoff, only if no candidate wins a majority</li>
+<li><b>Feb. 18</b>Last day to apply for a vote-by-mail ballot</li>
+<li><b>Feb. 23</b>Election Day, polls open 6 a.m.-7 p.m.</li>
+<li><b>April 6</b>Runoff, only if no candidate wins a majority</li>
 </ul>
 <footer>This is an unofficial sample. Confirm your ballot and polling place with the <a href="https://chicagoelections.gov" target="_blank" rel="noopener">Chicago Board of Election Commissioners</a>.</footer>
 </main>
