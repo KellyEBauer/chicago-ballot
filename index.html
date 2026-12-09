@@ -47,12 +47,12 @@ button:hover{background:var(--orange)}
 .tag{display:inline-block;margin-top:4px;font-size:12px;font-weight:600;background:var(--cream);padding:2px 10px}
 .links{margin-top:4px;font-size:15px}
 .links a{color:var(--ink);text-decoration-color:var(--orange);text-decoration-thickness:2px;text-underline-offset:3px}
-.yourward{border-top:1px solid var(--line);margin-top:24px;padding-top:16px}
-.yourward figure{margin:12px 0 0}
-.yourward svg{display:block;width:100%;max-width:440px;height:auto;margin:0 auto}
-.yourward figcaption{text-align:center;font-size:14px;color:var(--mute);margin-top:6px}
-.w{fill:var(--cream);stroke:#b9b0a5;stroke-width:.6;fill-rule:evenodd}
-.w.on{fill:var(--orange);stroke:#000;stroke-width:1.6}
+.wardmap{margin:4px 0 14px}
+.wardmap figure{margin:0}
+.wardmap svg{display:block;width:100%;max-width:520px;height:auto;margin:0 auto;background:#fff;border:1px solid var(--line)}
+.wardmap figcaption{text-align:center;font-size:14px;color:var(--mute);margin-top:6px}
+.w{fill:var(--cream);stroke:#b9b0a5;stroke-width:1;fill-rule:evenodd;vector-effect:non-scaling-stroke}
+.w.on{fill:var(--orange);stroke:#000;stroke-width:2.5}
 @media (max-width:480px){.cand{grid-template-columns:26px 64px 1fr;gap:10px}.oval{width:26px;height:17px}.photo{width:64px;height:64px}}
 .empty{background:var(--cream);padding:14px;color:var(--mute)}
 .coverage{margin:8px 0 12px;padding:12px 16px;background:var(--cream);font-weight:600}
@@ -109,7 +109,7 @@ function ordinal(n){
  return n+({1:"st",2:"nd",3:"rd"}[n%10]||"th");
 }
 // cov = {url, label}: shows "Click here for more coverage of the {label} race."
-function race(r,kicker,titleOverride,cov){
+function race(r,kicker,titleOverride,cov,extra){
  var title=titleOverride||(r&&r.office)||"";
  var list=(r&&r.candidates||[]).filter(function(c){return c.status!=="withdrawn"&&c.status!=="removed";})
   .sort(function(a,b){return (a.ballotOrder||99)-(b.ballotOrder||99);});
@@ -120,7 +120,7 @@ function race(r,kicker,titleOverride,cov){
   return '<div class="cand"><span class="oval" aria-hidden="true"></span><div class="photo">'+pic+'</div><div><div class="name">'+esc(c.name)+'</div><span class="tag">'+esc(STATUS[c.status]||c.status)+'</span>'+links+'</div></div>';
  }).join(""):'<div class="empty">Candidates for this race have not been listed yet.</div>';
  var covHtml=(cov&&safeUrl(cov.url))?'<p class="coverage"><a href="'+esc(safeUrl(cov.url))+'" target="_blank" rel="noopener">Click here</a> for more coverage of the '+esc(cov.label)+' race.</p>':"";
- return '<div class="race"><div class="kicker">'+esc(kicker)+'</div><h3>'+esc(title)+'</h3><div class="vote">Vote for one</div>'+covHtml+body+'</div>';
+ return '<div class="race"><div class="kicker">'+esc(kicker)+'</div><h3>'+esc(title)+'</h3><div class="vote">Vote for one</div>'+covHtml+(extra||"")+body+'</div>';
 }
 // ---- Ward map (drawn from data/wards.geojson, no outside map service) ----
 var WARD_PROP="ward_id";
@@ -133,10 +133,13 @@ function buildMap(geo){
  var k=Math.cos(((minLat+maxLat)/2)*Math.PI/180),scale=MAP.w/((maxLon-minLon)*k);
  MAP.h=Math.round((maxLat-minLat)*scale);
  MAP.paths=geo.features.map(function(f){
-  var d="";
+  var d="",bb={x0:1e9,y0:1e9,x1:-1e9,y1:-1e9};
   eachPoly(f,function(p){p.forEach(function(ring){
-   d+="M"+ring.map(function(pt){return ((pt[0]-minLon)*k*scale).toFixed(1)+" "+((maxLat-pt[1])*scale).toFixed(1);}).join("L")+"Z";});});
-  return {ward:Number(f.properties[WARD_PROP]),d:d};
+   d+="M"+ring.map(function(pt){
+    var x=(pt[0]-minLon)*k*scale,y=(maxLat-pt[1])*scale;
+    if(x<bb.x0)bb.x0=x;if(x>bb.x1)bb.x1=x;if(y<bb.y0)bb.y0=y;if(y>bb.y1)bb.y1=y;
+    return x.toFixed(1)+" "+y.toFixed(1);}).join("L")+"Z";});});
+  return {ward:Number(f.properties[WARD_PROP]),d:d,bb:bb};
  });
 }
 function ensureMap(){
@@ -148,29 +151,41 @@ function ensureMap(){
 }
 function mapSvg(ward){
  var n=Number(ward);
- var svg='<svg viewBox="0 0 '+MAP.w+' '+MAP.h+'" role="img" aria-label="Map of Chicago with Ward '+n+' highlighted">';
+ var mine=MAP.paths.filter(function(p){return p.ward===n;});
+ var vb="0 0 "+MAP.w+" "+MAP.h;
+ if(mine.length){
+  // Zoom to the ward: its outline plus some padding, shaped 4:3 so neighboring wards show for context.
+  var x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
+  mine.forEach(function(p){x0=Math.min(x0,p.bb.x0);y0=Math.min(y0,p.bb.y0);x1=Math.max(x1,p.bb.x1);y1=Math.max(y1,p.bb.y1);});
+  var pad=0.18*Math.max(x1-x0,y1-y0);
+  x0-=pad;y0-=pad;x1+=pad;y1+=pad;
+  var cw=x1-x0,ch=y1-y0,cx=(x0+x1)/2,cy=(y0+y1)/2;
+  if(cw/ch<4/3)cw=ch*4/3;else ch=cw*3/4;
+  vb=(cx-cw/2).toFixed(1)+" "+(cy-ch/2).toFixed(1)+" "+cw.toFixed(1)+" "+ch.toFixed(1);
+ }
+ var svg='<svg viewBox="'+vb+'" role="img" aria-label="Map showing Ward '+n+' highlighted, with nearby wards">';
  MAP.paths.filter(function(p){return p.ward!==n;}).forEach(function(p){svg+='<path class="w" d="'+p.d+'"/>';});
- MAP.paths.filter(function(p){return p.ward===n;}).forEach(function(p){svg+='<path class="w on" d="'+p.d+'"/>';});
+ mine.forEach(function(p){svg+='<path class="w on" d="'+p.d+'"/>';});
  return svg+'</svg>';
 }
-function yourWard(ward){
+function wardMap(ward){
  ensureMap();
  var inner="";
- if(MAP.state==="ready"){inner='<figure>'+mapSvg(ward)+'<figcaption>Ward '+esc(ward)+' is highlighted on this map of Chicago’s 50 wards.</figcaption></figure>';}
- else if(MAP.state==="loading"||MAP.state==="idle"){inner='<div class="empty">Loading map…</div>';}
- return '<div class="yourward"><div class="kicker">Your ward</div><h3>Ward '+esc(ward)+'</h3>'+inner+'</div>';
+ if(MAP.state==="ready"){inner='<figure>'+mapSvg(ward)+'<figcaption>Ward '+esc(ward)+' is highlighted. Nearby wards are shown for context.</figcaption></figure>';}
+ else if(MAP.state!=="failed"){inner='<div class="empty">Loading map…</div>';}
+ return inner?'<div class="wardmap">'+inner+'</div>':"";
 }
 function render(){
  var el=document.getElementById("ballot");
  if(!DATA){el.innerHTML='<div class="empty">Loading…</div>';return;}
  var ward=document.getElementById("w").value;
- var h=ward?yourWard(ward):"";
+ var h="";
  h+=DATA.citywide.map(function(r){
   return race(r,"Citywide",null,{url:r.coverageUrl,label:r.office});
  }).join("");
  if(ward){
   var wr=DATA.wards[ward]||{},o=ordinal(Number(ward));
-  h+=race(wr,"Ward "+ward,"Alderperson",{url:wr.coverageUrl||"https://blockclubchicago.org/tag/"+o+"-ward",label:o+" Ward"});
+  h+=race(wr,"Ward "+ward,"Alderperson",{url:wr.coverageUrl||"https://blockclubchicago.org/tag/"+o+"-ward",label:o+" Ward"},wardMap(ward));
  }else{h+='<div class="race"><div class="kicker">Your ward</div><h3>Alderperson</h3><div class="empty">Enter your address or choose a ward to see your alderperson race.</div></div>';}
  if(DATA.lastUpdated){h+='<p class="note">Candidate list last updated '+esc(DATA.lastUpdated)+'.</p>';}
  el.innerHTML=h;
