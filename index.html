@@ -11,6 +11,7 @@
 :root{--ink:#000;--paper:#fff;--cream:#F2EDE8;--orange:#D95832;--blue:#4DA9E5;--mute:#5f5b57;--line:#d8d2cb;color-scheme:light}
 *{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.5 var(--font);letter-spacing:.01em}
+.masthead{text-align:center;padding:28px 16px 24px}
 .masthead img{display:block;margin:0 auto;width:min(520px,100%);height:auto}
 .band{background:var(--cream);text-align:center;padding:14px 16px;font-weight:600}
 .band a{color:var(--ink);text-decoration-color:var(--orange);text-decoration-thickness:2px;text-underline-offset:3px}
@@ -36,13 +37,25 @@ button:hover{background:var(--orange)}
 .kicker{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--orange)}
 .race h3{font:700 24px/1.05 var(--font);letter-spacing:.005em;margin:2px 0 2px}
 .vote{color:var(--mute);font-size:14px;margin:0 0 8px}
-.cand{display:flex;align-items:center;gap:14px;padding:12px 0;border-top:1px solid var(--line)}
 .oval{flex:none;width:32px;height:20px;border:2px solid var(--ink);border-radius:50%}
-.name{font-weight:700;font-size:18px}
-.name a{color:var(--ink)}
-.tag{margin-left:auto;font-size:12px;font-weight:600;background:var(--cream);padding:3px 10px;white-space:nowrap}
+.cand{display:grid;grid-template-columns:32px 84px 1fr;gap:14px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+.oval{width:32px;height:20px;border:2px solid var(--ink);border-radius:50%}
+.photo{width:84px;height:84px;background:var(--cream);overflow:hidden;display:flex;align-items:center;justify-content:center}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.photo svg{width:56%;height:56%;fill:#c9c0b5}
+.name{font-weight:700;font-size:19px;line-height:1.15}
+.tag{display:inline-block;margin-top:4px;font-size:12px;font-weight:600;background:var(--cream);padding:2px 10px}
+.links{margin-top:4px;font-size:15px}
+.links a{color:var(--ink);text-decoration-color:var(--orange);text-decoration-thickness:2px;text-underline-offset:3px}
+.yourward{border-top:1px solid var(--line);margin-top:24px;padding-top:16px}
+.yourward figure{margin:12px 0 0}
+.yourward svg{display:block;width:100%;max-width:440px;height:auto;margin:0 auto}
+.yourward figcaption{text-align:center;font-size:14px;color:var(--mute);margin-top:6px}
+.w{fill:var(--cream);stroke:#b9b0a5;stroke-width:.6;fill-rule:evenodd}
+.w.on{fill:var(--orange);stroke:#000;stroke-width:1.6}
+@media (max-width:480px){.cand{grid-template-columns:26px 64px 1fr;gap:10px}.oval{width:26px;height:17px}.photo{width:64px;height:64px}}
 .empty{background:var(--cream);padding:14px;color:var(--mute)}
-.coverage{margin:16px 0 0;padding:14px 16px;background:var(--cream);font-weight:600}
+.coverage{margin:8px 0 12px;padding:12px 16px;background:var(--cream);font-weight:600}
 .coverage a{color:var(--ink);text-decoration-color:var(--orange);text-decoration-thickness:2px;text-underline-offset:3px}
 .dates{margin:32px 0 0;padding:0;list-style:none}
 .dates li{padding:10px 0;border-top:1px solid var(--line)}
@@ -52,16 +65,16 @@ footer a{color:var(--ink);text-decoration-color:var(--orange);text-decoration-th
 </style>
 </head>
 <body>
-<header class="masthead"><img src="https://i0.wp.com/bcc-newspack.s3.amazonaws.com/uploads/2024/03/BCC-2023_The-Ballot_Graphics_Full-Ballot-Logo-Horizontal-1-1.png" alt="The Ballot, from Block Club Chicago" width="1000" height="268"></header>
+<header class="masthead"><img src="logo.png" alt="The Ballot, from Block Club Chicago" width="1000" height="268"></header>
 <div class="band"><a href="https://blockclubchicago.org/elections" target="_blank" rel="noopener">More election coverage from Block Club Chicago</a></div>
 <main>
-<h1>Chicago Municipal Election Sample Ballot</h1>
-<p class="lede">See the races you will vote on Feb. 23. Enter your address to find your ward.</p>
+<h1>Your sample ballot for the Chicago municipal election</h1>
+<p class="lede">See the races you will vote on February 23, 2027, laid out like the ballot. Enter your address to find your ward.</p>
 
 <form id="addr" class="box">
-<label for="a">Chicago address</label>
+<label for="a">Your Chicago address</label>
 <div class="row"><input id="a" autocomplete="street-address" placeholder="121 N LaSalle St"><button type="submit">Find my ballot</button></div>
-<p class="note" id="msg" role="status">Your address is used only to find your ward.</p>
+<p class="note" id="msg" role="status">Your address is used only to find your ward. We don’t store it.</p>
 </form>
 
 <div class="box">
@@ -76,9 +89,9 @@ footer a{color:var(--ink);text-decoration-color:var(--orange);text-decoration-th
 </section>
 
 <ul class="dates">
-<li><b>Feb. 18</b>Last day to apply for a vote-by-mail ballot</li>
-<li><b>Feb. 23</b>Election Day, polls open 6 a.m.-7 p.m.</li>
-<li><b>April 6</b>Runoff, only if no candidate wins a majority</li>
+<li><b>Feb. 18, 2027</b>Last day to apply for a vote-by-mail ballot</li>
+<li><b>Feb. 23, 2027</b>Election Day, polls open 6 a.m. to 7 p.m.</li>
+<li><b>Apr. 6, 2027</b>Runoff, only if no candidate wins a majority</li>
 </ul>
 <footer>This is an unofficial sample. Confirm your ballot and polling place with the <a href="https://chicagoelections.gov" target="_blank" rel="noopener">Chicago Board of Election Commissioners</a>.</footer>
 </main>
@@ -87,32 +100,78 @@ if(/[?&]embed=1/.test(location.search))document.documentElement.className="embed
 var DATA=null;
 var STATUS={filed:"Not yet certified",objection_pending:"Petition challenged",certified:"Certified",withdrawn:"Withdrawn",removed:"Removed"};
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
-function race(r,kicker,titleOverride){
- var title=titleOverride||(r&&r.office)||"";
- var list=(r&&r.candidates||[]).filter(function(c){return c.status!=="withdrawn"&&c.status!=="removed";})
-  .sort(function(a,b){return (a.ballotOrder||99)-(b.ballotOrder||99);});
- var body=list.length?list.map(function(c){
-  var nm=c.website?'<a href="'+esc(c.website)+'" target="_blank" rel="noopener">'+esc(c.name)+'</a>':esc(c.name);
-  return '<div class="cand"><span class="oval" aria-hidden="true"></span><div class="name">'+nm+'</div><span class="tag">'+esc(STATUS[c.status]||c.status)+'</span></div>';
- }).join(""):'<div class="empty">Candidates for this race have not been listed yet.</div>';
- return '<div class="race"><div class="kicker">'+esc(kicker)+'</div><h3>'+esc(title)+'</h3><div class="vote">Vote for one</div>'+body+'</div>';
-}
+function safeUrl(u){u=String(u||"").trim();return /^https?:\/\//i.test(u)?u:"";}
+function safePhoto(u){u=String(u||"").trim();return (/^https?:\/\//i.test(u)||/^\/[^\/]/.test(u))?u:"";}
+var SILHOUETTE='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4.5"/><path d="M3 22c0-5 4-8 9-8s9 3 9 8z"/></svg>';
 function ordinal(n){
  var v=n%100;
  if(v>=11&&v<=13)return n+"th";
  return n+({1:"st",2:"nd",3:"rd"}[n%10]||"th");
 }
-function coverage(ward){
- var o=ordinal(Number(ward));
- return '<p class="coverage"><a href="https://blockclubchicago.org/tag/'+o+'-ward" target="_blank" rel="noopener">Click here</a> for more coverage of the '+o+' Ward race.</p>';
+// cov = {url, label}: shows "Click here for more coverage of the {label} race."
+function race(r,kicker,titleOverride,cov){
+ var title=titleOverride||(r&&r.office)||"";
+ var list=(r&&r.candidates||[]).filter(function(c){return c.status!=="withdrawn"&&c.status!=="removed";})
+  .sort(function(a,b){return (a.ballotOrder||99)-(b.ballotOrder||99);});
+ var body=list.length?list.map(function(c){
+  var photo=safePhoto(c.photo),site=safeUrl(c.website);
+  var pic=photo?'<img src="'+esc(photo)+'" alt="" loading="lazy">':SILHOUETTE;
+  var links=site?'<div class="links"><a href="'+esc(site)+'" target="_blank" rel="noopener noreferrer">Campaign website</a></div>':'';
+  return '<div class="cand"><span class="oval" aria-hidden="true"></span><div class="photo">'+pic+'</div><div><div class="name">'+esc(c.name)+'</div><span class="tag">'+esc(STATUS[c.status]||c.status)+'</span>'+links+'</div></div>';
+ }).join(""):'<div class="empty">Candidates for this race have not been listed yet.</div>';
+ var covHtml=(cov&&safeUrl(cov.url))?'<p class="coverage"><a href="'+esc(safeUrl(cov.url))+'" target="_blank" rel="noopener">Click here</a> for more coverage of the '+esc(cov.label)+' race.</p>':"";
+ return '<div class="race"><div class="kicker">'+esc(kicker)+'</div><h3>'+esc(title)+'</h3><div class="vote">Vote for one</div>'+covHtml+body+'</div>';
+}
+// ---- Ward map (drawn from data/wards.geojson, no outside map service) ----
+var WARD_PROP="ward_id";
+var MAP={state:"idle",paths:null,w:480,h:0};
+function eachPoly(f,cb){var g=f.geometry;if(!g)return;var polys=g.type==="Polygon"?[g.coordinates]:(g.type==="MultiPolygon"?g.coordinates:[]);polys.forEach(cb);}
+function buildMap(geo){
+ var minLon=1e9,maxLon=-1e9,minLat=1e9,maxLat=-1e9;
+ geo.features.forEach(function(f){eachPoly(f,function(p){p[0].forEach(function(pt){
+  if(pt[0]<minLon)minLon=pt[0];if(pt[0]>maxLon)maxLon=pt[0];if(pt[1]<minLat)minLat=pt[1];if(pt[1]>maxLat)maxLat=pt[1];});});});
+ var k=Math.cos(((minLat+maxLat)/2)*Math.PI/180),scale=MAP.w/((maxLon-minLon)*k);
+ MAP.h=Math.round((maxLat-minLat)*scale);
+ MAP.paths=geo.features.map(function(f){
+  var d="";
+  eachPoly(f,function(p){p.forEach(function(ring){
+   d+="M"+ring.map(function(pt){return ((pt[0]-minLon)*k*scale).toFixed(1)+" "+((maxLat-pt[1])*scale).toFixed(1);}).join("L")+"Z";});});
+  return {ward:Number(f.properties[WARD_PROP]),d:d};
+ });
+}
+function ensureMap(){
+ if(MAP.state!=="idle")return;
+ MAP.state="loading";
+ fetch("/data/wards.geojson").then(function(r){return r.json();})
+  .then(function(g){buildMap(g);MAP.state="ready";render();})
+  .catch(function(){MAP.state="failed";render();});
+}
+function mapSvg(ward){
+ var n=Number(ward);
+ var svg='<svg viewBox="0 0 '+MAP.w+' '+MAP.h+'" role="img" aria-label="Map of Chicago with Ward '+n+' highlighted">';
+ MAP.paths.filter(function(p){return p.ward!==n;}).forEach(function(p){svg+='<path class="w" d="'+p.d+'"/>';});
+ MAP.paths.filter(function(p){return p.ward===n;}).forEach(function(p){svg+='<path class="w on" d="'+p.d+'"/>';});
+ return svg+'</svg>';
+}
+function yourWard(ward){
+ ensureMap();
+ var inner="";
+ if(MAP.state==="ready"){inner='<figure>'+mapSvg(ward)+'<figcaption>Ward '+esc(ward)+' is highlighted on this map of Chicago’s 50 wards.</figcaption></figure>';}
+ else if(MAP.state==="loading"||MAP.state==="idle"){inner='<div class="empty">Loading map…</div>';}
+ return '<div class="yourward"><div class="kicker">Your ward</div><h3>Ward '+esc(ward)+'</h3>'+inner+'</div>';
 }
 function render(){
  var el=document.getElementById("ballot");
  if(!DATA){el.innerHTML='<div class="empty">Loading…</div>';return;}
  var ward=document.getElementById("w").value;
- var h=DATA.citywide.map(function(r){return race(r,"Citywide");}).join("");
- if(ward){h+=race(DATA.wards[ward],"Ward "+ward,"Alderperson")+coverage(ward);}
- else{h+='<div class="race"><div class="kicker">Your ward</div><h3>Alderperson</h3><div class="empty">Enter your address or choose a ward to see your alderperson race.</div></div>';}
+ var h=ward?yourWard(ward):"";
+ h+=DATA.citywide.map(function(r){
+  return race(r,"Citywide",null,{url:r.coverageUrl,label:r.office});
+ }).join("");
+ if(ward){
+  var wr=DATA.wards[ward]||{},o=ordinal(Number(ward));
+  h+=race(wr,"Ward "+ward,"Alderperson",{url:wr.coverageUrl||"https://blockclubchicago.org/tag/"+o+"-ward",label:o+" Ward"});
+ }else{h+='<div class="race"><div class="kicker">Your ward</div><h3>Alderperson</h3><div class="empty">Enter your address or choose a ward to see your alderperson race.</div></div>';}
  if(DATA.lastUpdated){h+='<p class="note">Candidate list last updated '+esc(DATA.lastUpdated)+'.</p>';}
  el.innerHTML=h;
 }
